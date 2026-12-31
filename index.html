@@ -6,63 +6,47 @@
 <meta name="theme-color" content="#071b3d">
 <title>For Kitcha ♡</title>
 <style>
-:root{--navy:#071b3d;--ice:#eff7ff;--ink:#10294b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;font-family:Georgia,serif;color:var(--ice);background:radial-gradient(ellipse at 50% 0%,#245b9d,#0d2d5a 45%,#06152e);overflow-x:hidden}
-main{width:min(900px,94vw);margin:auto;padding:48px 0 70px;position:relative;z-index:1}
-.hero{text-align:center;margin-bottom:30px}.eyebrow{font:12px Arial;letter-spacing:3px;text-transform:uppercase;color:#b8dcff}
-h1{font-size:clamp(34px,7vw,54px);font-weight:normal;margin:12px 0 8px}.subtitle{font:14px/1.7 Arial;color:#c5ddf5}
-.envelope-wrap{display:grid;place-items:center;margin:34px auto 18px}.envelope-button{border:0;background:transparent;color:inherit;cursor:pointer;padding:12px}
+:root{--navy:#071b3d;--blue:#123d78;--sky:#a9d8ff;--ice:#eff7ff;--ink:#10294b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ice);background:radial-gradient(ellipse at 50% 0%,#245b9d 0%,#0d2d5a 38%,#06152e 100%);overflow-x:hidden}
+main{width:min(760px,92vw);margin:0 auto;padding:52px 0 70px;position:relative;z-index:1}
+.hero{text-align:center;margin-bottom:30px}
+.eyebrow{font:12px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#b8dcff}
+h1{font-size:clamp(34px,7vw,54px);font-weight:normal;margin:12px 0 8px;text-shadow:0 0 25px #7ec5ff66}
+.subtitle{font:14px/1.7 Arial,sans-serif;color:#c5ddf5}
+.envelope-wrap{display:grid;place-items:center;margin:34px auto 18px}
+.envelope-button{border:0;background:transparent;color:inherit;cursor:pointer;padding:12px;max-width:100%;transition:transform .25s}
+.envelope-button:hover{transform:translateY(-4px)}
 .envelope{position:relative;width:min(310px,78vw);height:190px;background:linear-gradient(145deg,#d9edff,#8db9e7);border-radius:8px;box-shadow:0 18px 50px #0007;overflow:hidden}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.5%,#6f9dcc 50%,transparent 50.5%),linear-gradient(225deg,transparent 49.5%,#7fa9d6 50%,transparent 50.5%);z-index:2}
-.flap{position:absolute;inset:0 0 auto;height:105px;background:linear-gradient(160deg,#eaf6ff,#a9ccec);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:3}
-.seal{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#245a99;color:white;font-size:22px}
-.opened .flap{transform:rotateX(180deg)}.opened .seal{opacity:0}.envelope-label{font:13px Arial;color:#e1f1ff;margin-top:14px}
-.letter-layout{display:none;grid-template-columns:minmax(0,1fr) 155px;gap:22px;align-items:start}
-.letter-layout.show{display:grid;animation:rise .8s ease both}
-.letter{display:block;min-width:0;background:linear-gradient(160deg,#f7fbff,#e5f1ff);color:var(--ink);border:1px solid #b8d8f6;border-radius:16px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #0005;line-height:1.85;font-size:16px}
-.letter p{margin:0 0 18px}.letter .salute{font-size:22px;color:#164a86}
-.vinyl-panel{position:sticky;top:26px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:20px 10px;background:#0a2850aa;border:1px solid #8fc6ff55;border-radius:16px}
-.record{position:relative;width:116px;height:116px;flex:0 0 auto;border-radius:50%;background:repeating-radial-gradient(circle,#101010 0 2px,#292929 3px 4px,#080808 5px 6px);border:5px solid #0a1422;display:grid;place-items:center}
-.record:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#ffffff12 9px 10px)}
-.record-center{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8edff,#397bc0 55%,#0c2e59);border:2px solid #d8eaff;display:grid;place-items:center;color:white}
-.record.playing{animation:spin 2.1s linear infinite}.track-label{font:12px/1.55 Arial;color:#d5eaff;text-align:center;max-width:130px}
+.flap{position:absolute;inset:0 0 auto;height:105px;background:linear-gradient(160deg,#eaf6ff,#a9ccec);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease;z-index:3;filter:drop-shadow(0 3px 3px #34577a55)}
+.seal{position:absolute;z-index:4;left:50%;top:53%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#245a99;color:#fff;font-size:22px;box-shadow:0 3px 12px #244d7a77}
+.envelope-label{font:13px Arial,sans-serif;color:#e1f1ff;margin-top:14px;letter-spacing:.5px}
+.opened .flap{transform:rotateX(180deg)}
+.opened .seal{opacity:0;transition:opacity .2s}
+.letter{display:none;background:linear-gradient(160deg,#f7fbff,#e5f1ff);color:var(--ink);border:1px solid #b8d8f6;border-radius:16px;padding:clamp(22px,5vw,42px);box-shadow:0 18px 60px #0005;line-height:1.85;font-size:16px}
+.letter.show{display:block;animation:rise .8s ease both}
+.letter p{margin:0 0 18px}
+.letter .salute{font-size:22px;color:#164a86}
+.signature{margin-top:25px;color:#174d8c}
+.song-card{margin:36px auto 0;text-align:center;padding:22px 18px;border:1px solid #8fc6ff55;border-radius:16px;background:#0a2850aa;backdrop-filter:blur(8px)}
+.song-title{font-size:20px;color:#eaf6ff;margin-bottom:7px}
+.song-note{font:12px/1.6 Arial,sans-serif;color:#b9d8f5}
+.record-area{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px auto 12px;flex-wrap:wrap}
+.record{width:104px;height:104px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#252525 3px 4px,#080808 5px 6px);border:5px solid #101b2a;box-shadow:0 5px 18px #0008;display:grid;place-items:center}
+.record:before{content:"";position:absolute;width:104px;height:104px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 8px,#ffffff12 9px 10px);pointer-events:none}
+.record-center{width:35px;height:35px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8edff,#397bc0 55%,#0c2e59);border:2px solid #d8eaff;display:grid;place-items:center;color:white;font:10px Arial,sans-serif}
+.record.playing{animation:spin 2.1s linear infinite}
+.player-frame{width:min(100%,420px);height:236px;border:0;border-radius:10px;display:block;margin:18px auto 0;background:#06152e}
+.player-caption{font:12px Arial,sans-serif;color:#b9d8f5;margin-top:9px}
 #player{width:1px;height:1px;position:absolute;left:-9999px;top:-9999px}
-.heart{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#73c5ff;text-shadow:0 0 10px #64baff;animation:fall linear forwards}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:0}}
-@media(max-width:650px){main{padding-top:36px}.letter-layout{grid-template-columns:1fr;gap:14px}.vinyl-panel{position:static;order:-1;flex-direction:row;justify-content:center;padding:12px 16px;gap:16px}.record{width:76px;height:76px}.record-center{width:27px;height:27px}.track-label{max-width:none;text-align:left}.letter{font-size:15px;line-height:1.8;padding:clamp(22px,5vw,32px)}}
-
-/* extra romantic blue atmosphere */
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 12% 22%,#70baff22 0 1px,transparent 3px),radial-gradient(circle at 82% 14%,#b8e1ff25 0 1px,transparent 3px),radial-gradient(circle at 67% 72%,#70baff22 0 1px,transparent 3px);background-size:170px 190px,230px 210px,190px 230px;animation:starDrift 24s linear infinite}
-.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.ambient span{position:absolute;bottom:-20px;width:4px;height:4px;border-radius:50%;background:#bde4ff;box-shadow:0 0 9px 3px #58aaff88;opacity:0;animation:floatUp linear infinite}
-.ambient span:nth-child(1){left:8%;animation-duration:15s;animation-delay:-3s}.ambient span:nth-child(2){left:21%;animation-duration:19s;animation-delay:-11s}.ambient span:nth-child(3){left:38%;animation-duration:17s;animation-delay:-7s}.ambient span:nth-child(4){left:52%;animation-duration:22s;animation-delay:-15s}.ambient span:nth-child(5){left:68%;animation-duration:16s;animation-delay:-5s}.ambient span:nth-child(6){left:79%;animation-duration:20s;animation-delay:-13s}.ambient span:nth-child(7){left:91%;animation-duration:18s;animation-delay:-9s}.ambient span:nth-child(8){left:45%;animation-duration:23s;animation-delay:-18s}
-.hero h1{background:linear-gradient(90deg,#e9f6ff,#9dd4ff,#fff);background-clip:text;-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #78bdff55);animation:titleGlow 4s ease-in-out infinite}
-.envelope{box-shadow:0 18px 50px #0007,0 0 28px #79bfff33;transition:box-shadow .5s,transform .5s}
-.envelope-button:hover .envelope{box-shadow:0 22px 60px #0008,0 0 42px #8bcaff77;transform:translateY(-3px)}
-.flap{backface-visibility:visible}
-.envelope:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,#fff7 48%,transparent 68%);transform:translateX(-130%);transition:transform .8s ease;z-index:1}
-.envelope-button:hover .envelope:after{transform:translateX(130%)}
-.envelope-wrap.opened{animation:envelopeLift .8s ease forwards}
-.letter-layout.show .letter{animation:letterBloom 1.1s cubic-bezier(.2,.75,.2,1) both;box-shadow:0 18px 60px #0005,0 0 35px #8dcaff2b}
-.letter{position:relative;overflow:hidden}
-.letter:before{content:"";position:absolute;top:0;left:-100%;width:65%;height:100%;background:linear-gradient(100deg,transparent,#fff5,transparent);transform:skewX(-14deg);animation:paperShine 7s ease-in-out 1.3s infinite;pointer-events:none}
-.letter p{position:relative}
-.vinyl-panel{box-shadow:0 12px 35px #0003,0 0 28px #7abfff22;backdrop-filter:blur(9px);transition:transform .35s,box-shadow .35s}
-.vinyl-panel:hover{transform:translateY(-4px);box-shadow:0 16px 42px #0004,0 0 36px #7abfff44}
-.record{box-shadow:0 5px 18px #0008,0 0 18px #86caff44}
-.record:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,transparent 28%,#ffffff20 43%,transparent 55%);pointer-events:none}
-.record.playing{box-shadow:0 5px 20px #0009,0 0 25px #83caff99}
-.track-label{letter-spacing:.15px}
-.heart{filter:drop-shadow(0 0 7px #65baff)}
-@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.7}85%{opacity:.55}100%{transform:translateY(-110vh) scale(1.25);opacity:0}}
-@keyframes starDrift{from{transform:translateY(0)}to{transform:translateY(-40px)}}
-@keyframes titleGlow{0%,100%{filter:drop-shadow(0 0 10px #78bdff44)}50%{filter:drop-shadow(0 0 22px #78bdff99)}}
-@keyframes envelopeLift{0%{transform:translateY(0) scale(1)}45%{transform:translateY(-10px) scale(1.025)}100%{transform:translateY(0) scale(.98);opacity:.92}}
-@keyframes letterBloom{0%{opacity:0;transform:translateY(32px) scale(.975);filter:blur(5px)}70%{filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes paperShine{0%,65%{left:-100%}85%,100%{left:150%}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-
+.status{font:12px Arial,sans-serif;color:#c5e3ff;margin-top:8px;min-height:18px}
+.heart{position:fixed;top:-30px;z-index:5;pointer-events:none;color:#73c5ff;text-shadow:0 0 10px #64baff,0 0 22px #248bff;animation:fall linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg);opacity:0}}
+@media(max-width:520px){main{padding-top:36px}.letter{font-size:15px;line-height:1.8}.record-area{gap:14px}.record{width:88px;height:88px}.record:before{width:88px;height:88px}}
 </style>
 </head>
 <body>
@@ -70,7 +54,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
   <header class="hero">
     <div class="eyebrow">a little something for you</div>
     <h1>For Kitcha ♡</h1>
-    <div class="subtitle">A little letter, just for you.</div>
+    <div class="subtitle">A small surprise to start the year.</div>
   </header>
 
   <section class="envelope-wrap" id="envelopeWrap">
@@ -83,30 +67,34 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
     </button>
   </section>
 
-  <section class="letter-layout" id="letterLayout">
-    <article class="letter" id="letter">
-      <p class="salute">happy new year kitchaaaaa!!</p>
-      <p>honestly, hindi ko sure if i should send this or just keep it to myself na lang, pero i don't want to start 2027 without finally telling you how i feel HAHAHAHAHA 😭 i'm the type of person na usually tahimik lang about these things, and i'd rather admire someone from afar kasi natatakot din ako na baka maging awkward or things might change between us HUHUHUHU ESPECIALLY MAY UPCOMING BOTB TAYOO. pero with you, parang ang hirap na talagang itago HAHAHAHAHAHA.</p>
-      <p>ever since the BOTB at KN, i've really admired you. not just because of how golden your voice is whenever you sing, like seriously, nami gid pamatian every single time HAHAHAHA, but also because of how passionate you are about music. the way you play the guitar, ukulele, and especially the piano, yun talaga yung isa sa mga nagpafall sa akin 🥹. honestly, it's been one of my favorite things this year, seeing you do what you genuinely love. and as someone who's also into music, iba talaga yung feeling whenever i see you playing or hear you sing. there's just something about it that makes me admire you even more hihihihi:></p>
-      <p>i was actually thinking of telling you this on your birthday sa january 15, pero baka masira ko pa yung araw mo, JOKEEE HAHAHAHAHA 😭😭 but seriously, i've been thinking about this for quite some time na, and there are also things that made me hesitate.</p>
-      <p>to be honest, nung nalaman ko na marami rin palang guys na may gusto sa'yo, i won't lie, medyo nawalan din ako ng hope HAHAHAHA... sometimes, i can't help but wonder if i even stand a chance, especially knowing na hindi lang pala ako yung nakakakita kung gaano ka ka-special. and seeing your story on your dump about your past also made me think twice. i don't know if you're completely ready to welcome someone new into your life, and i don't want to assume anything or rush you into something you're not ready for.</p>
-      <p>but then again, i realized na my feelings matter too, right? HAHAHAHA i know i can't expect anything just because i like you, and i'm not saying you owe me the same feelings in return. pero i also don't want to keep hiding what i feel just because i'm afraid of the possibility na baka hindi ako yung piliin mo. i think my feelings deserve to be expressed too, even if i don't know what the outcome will be.</p>
-      <p>i just want you to know that i genuinely like you, and i'd really love to get to know you better this 2027, beyond just school and music. i want to know more about you, the little things you enjoy, the things that make you happy, and even the things you don't usually tell other people.</p>
-      <p>and if you'll ever give me the chance, i can at least promise to do my best to treat you the way you deserve and the way you want to be treated. i can't guarantee that i'll always get everything right, because i'm also far from perfect, and i know there will be times when i might make mistakes. but i can guarantee that i'll try to understand you, listen to you, respect your feelings, and make you feel appreciated. i don't want to just say sweet things for the sake of impressing you. i'd rather show you through my actions that my intentions are genuine. i want to admire you not just from afar, but also get the chance to be someone you can comfortably be yourself around.</p>
-      <p>also, i really hope tuloy ka pa rin as vocalist sa Pulsentra for BOTB sa february, kasi iba talaga kapag ikaw yung kumakanta HAHAHAHAHAHA SHET 😭</p>
-      <p>anyways, no pressure gid, okay? take your time, and it's completely fine if you're not ready or if you don't feel the same way. i respect whatever you feel and whatever you're comfortable with. i don't want this confession to make you feel like you have to give me an answer immediately, nor do i want things to become awkward between us. i just hope we can still be the same, regardless of what your response might be:&gt;&gt;</p>
-      <p>i guess that's all. i've been keeping this to myself for quite a while, and it feels nice to finally let it out. whatever happens, i'm still glad that i got to know someone like you hehe</p>
-      <p>enjoy the rest of your night, kitchaaa! happy new year ulit!! here's to more music, more memories, and hopefully getting to know each other better this 2027 :&gt;&gt;</p>
-    </article>
-    <aside class="vinyl-panel" aria-label="Now playing">
+  <article class="letter" id="letter">
+    <p class="salute">happy new year kitchaaaaa!!</p>
+    <p>honestly, hindi ko sure if i should send this or just keep it to myself na lang, pero i don't want to start 2027 without finally telling you how i feel HAHAHAHAHA 😭 i'm the type of person na usually tahimik lang about these things, and i'd rather admire someone from afar kasi natatakot din ako na baka maging awkward or things might change between us HUHUHUHU ESPECIALLY MAY UPCOMING BOTB TAYOO. pero with you, parang ang hirap na talagang itago HAHAHAHAHAHA.</p>
+    <p>ever since the BOTB at KN, i've really admired you. not just because of how golden your voice is whenever you sing, like seriously, nami gid pamatian every single time HAHAHAHA, but also because of how passionate you are about music. the way you play the guitar, ukulele, and especially the piano, yun talaga yung isa sa mga nagpafall sa akin 🥹. honestly, it's been one of my favorite things this year, seeing you do what you genuinely love. and as someone who's also into music, iba talaga yung feeling whenever i see you playing or hear you sing. there's just something about it that makes me admire you even more hihihihi:></p>
+    <p>i was actually thinking of telling you this on your birthday sa january 15, pero baka masira ko pa yung araw mo, JOKEEE HAHAHAHAHA 😭😭 but seriously, i've been thinking about this for quite some time na, and there are also things that made me hesitate.</p>
+    <p>to be honest, nung nalaman ko na marami rin palang guys na may gusto sa'yo, i won't lie, medyo nawalan din ako ng hope HAHAHAHA... sometimes, i can't help but wonder if i even stand a chance, especially knowing na hindi lang pala ako yung nakakakita kung gaano ka ka-special. and seeing your story on your dump about your past also made me think twice. i don't know if you're completely ready to welcome someone new into your life, and i don't want to assume anything or rush you into something you're not ready for.</p>
+    <p>but then again, i realized na my feelings matter too, right? HAHAHAHA i know i can't expect anything just because i like you, and i'm not saying you owe me the same feelings in return. pero i also don't want to keep hiding what i feel just because i'm afraid of the possibility na baka hindi ako yung piliin mo. i think my feelings deserve to be expressed too, even if i don't know what the outcome will be.</p>
+    <p>i just want you to know that i genuinely like you, and i'd really love to get to know you better this 2027, beyond just school and music. i want to know more about you, the little things you enjoy, the things that make you happy, and even the things you don't usually tell other people.</p>
+    <p>and if you'll ever give me the chance, i can at least promise to do my best to treat you the way you deserve and the way you want to be treated. i can't guarantee that i'll always get everything right, because i'm also far from perfect, and i know there will be times when i might make mistakes. but i can guarantee that i'll try to understand you, listen to you, respect your feelings, and make you feel appreciated. i don't want to just say sweet things for the sake of impressing you. i'd rather show you through my actions that my intentions are genuine. i want to admire you not just from afar, but also get the chance to be someone you can comfortably be yourself around.</p>
+    <p>also, i really hope tuloy ka pa rin as vocalist sa Pulsentra for BOTB sa february, kasi iba talaga kapag ikaw yung kumakanta HAHAHAHAHAHA SHET 😭</p>
+    <p>anyways, no pressure gid, okay? take your time, and it's completely fine if you're not ready or if you don't feel the same way. i respect whatever you feel and whatever you're comfortable with. i don't want this confession to make you feel like you have to give me an answer immediately, nor do i want things to become awkward between us. i just hope we can still be the same, regardless of what your response might be:&gt;&gt;</p>
+    <p>i guess that's all. i've been keeping this to myself for quite a while, and it feels nice to finally let it out. whatever happens, i'm still glad that i got to know someone like you hehe</p>
+    <p>enjoy the rest of your night, kitchaaa! happy new year ulit!! here's to more music, more memories, and hopefully getting to know each other better this 2027 :&gt;&gt;</p>
+  </article>
+
+  <section class="song-card">
+    <div class="song-title">A song for you ♡</div>
+    <div class="song-note">The song starts when you open the letter.</div>
+    <div class="record-area">
       <div class="record" id="record"><div class="record-center">♡</div></div>
-      <div class="track-label">Playing Isa Lang by Arthur Nery</div>
-    </aside>
+    </div>
+    <div class="status" id="status">Getting the song ready…</div>
+    <div id="player"></div>
   </section>
-  <div id="player"></div>
 </main>
 <script>
-let player, playerReady = false, letterOpened = false, playWhenReady = false;
+let player, playerReady = false, letterOpened = false;
+const statusEl = document.getElementById('status');
 const record = document.getElementById('record');
 const openButton = document.getElementById('openButton');
 
@@ -118,24 +106,27 @@ function onYouTubeIframeAPIReady() {
     events: {
       onReady: function() {
         playerReady = true;
-        if (playWhenReady && player) player.playVideo();
+        statusEl.textContent = 'Ready ♡ Open the letter to start the song.';
       },
       onStateChange: function(event) {
         if (event.data === YT.PlayerState.PLAYING) {
           record.classList.add('playing');
+          statusEl.textContent = 'Now playing for you ♡';
         } else {
           record.classList.remove('playing');
+          if (event.data === YT.PlayerState.PAUSED) statusEl.textContent = 'Paused';
+          if (event.data === YT.PlayerState.ENDED) statusEl.textContent = 'The song has ended ♡';
         }
       },
       onError: function() {
         record.classList.remove('playing');
+        statusEl.textContent = 'The song could not be played here. Try opening the song directly.';
       }
     }
   });
 }
 const tag = document.createElement('script');
 tag.src = 'https://www.youtube.com/iframe_api';
-tag.async = true;
 document.head.appendChild(tag);
 
 function hearts() {
@@ -157,15 +148,17 @@ openButton.addEventListener('click', function() {
   letterOpened = true;
   document.getElementById('envelope').classList.add('opened');
   document.getElementById('envelopeWrap').classList.add('opened');
-  const letterLayout = document.getElementById('letterLayout');
-  letterLayout.classList.add('show');
+  const letter = document.getElementById('letter');
+  letter.classList.add('show');
   hearts();
+  statusEl.textContent = 'Starting your song…';
   if (playerReady && player) {
     player.playVideo();
   } else {
-    playWhenReady = true;
+    statusEl.textContent = 'The song is still loading. Please wait a moment, then tap the envelope again if it does not start.';
+    letterOpened = false;
   }
-  setTimeout(() => letterLayout.scrollIntoView({behavior:'smooth',block:'start'}), 450);
+  setTimeout(() => letter.scrollIntoView({behavior:'smooth',block:'start'}), 450);
 });
 </script>
 </body>
