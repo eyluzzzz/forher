@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>For Kitcha ♡</title>
 <style>
 :root{--navy:#071b3d;--ice:#eff7ff;--ink:#10294b}
@@ -148,6 +149,29 @@ body:after{
 .music.on{animation:beat 1.1s ease-in-out infinite}
 @keyframes beat{50%{transform:scale(1.12);box-shadow:0 8px 24px #0008,0 0 40px #9ed8ff}}
 .record{cursor:pointer;border-radius:50%}
+
+/* CINEMATIC PASS */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.countdown{display:inline-block;margin-top:18px;padding:9px 20px;border:1px solid #a9d8ff66;border-radius:99px;background:#0a285088;font:14px Arial;color:#e7f4ff;font-variant-numeric:tabular-nums;box-shadow:0 0 24px #69b8ff44}
+.envelope{width:min(360px,84vw);height:230px}.flap{height:128px}.seal{width:58px;height:58px;font-size:30px}
+.envelope-button:not(:hover) .seal{animation:heartbeat 1.4s ease-in-out infinite}
+.opened .envelope-button .seal{animation:none}
+@keyframes heartbeat{0%,40%,100%{scale:1}15%{scale:1.18}28%{scale:1.04}}
+.flash{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(circle,#fff,#9dd4ffcc 35%,transparent 70%);animation:flash 1.3s ease-out forwards}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}25%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+.letter:after{content:"";position:absolute;inset:11px;border:1px solid #2d6fb855;border-radius:10px;outline:1px solid #2d6fb822;outline-offset:4px;pointer-events:none}
+.letter .salute{text-align:center;padding-bottom:14px;background:linear-gradient(90deg,transparent,#2d6fb888,transparent) bottom/70% 1px no-repeat}
+.letter{font-family:Georgia,serif;font-size:17px}
+.finale{display:none;text-align:center;margin-top:46px}
+.finale.show{display:block}
+#heartCanvas{display:block;width:100%;height:min(440px,100vw);cursor:pointer}
+.finale p{font-family:'Great Vibes','Segoe Script',cursive;font-size:clamp(34px,8vw,54px);margin:4px 0 16px;color:#e4f4ff;text-shadow:0 0 20px #6cbaff}
+.replay{font:14px Arial;color:#fff;background:linear-gradient(145deg,#3b86d6,#17477f);border:1px solid #d8eaff;border-radius:99px;padding:12px 24px;cursor:pointer;box-shadow:0 0 24px #7abfff66}
+
+/* visible song player: iPhone needs a tap directly on YouTube */
+.song{max-width:420px;margin:0 auto 26px;text-align:center;font:14px/1.6 Arial;color:#e7f4ff}
+.song #player{position:static;display:block;width:100%;height:230px;border:1px solid #b9dcff77;border-radius:14px;margin:10px 0 8px;background:#000;box-shadow:0 0 30px #69b8ff44}
+.song a{color:#b9e2ff}
 </style>
 </head>
 <body>
@@ -162,6 +186,7 @@ body:after{
     <div class="eyebrow">a little something for you</div>
     <h1>For Kitcha ♡</h1>
     <div class="subtitle">A little letter, just for you.</div>
+    <div class="countdown" id="countdown"></div>
   </header>
 
   <section class="envelope-wrap" id="envelopeWrap">
@@ -172,6 +197,12 @@ body:after{
       </div>
       <div class="envelope-label">tap to open your letter ♡</div>
     </button>
+  </section>
+
+  <section class="song" id="song">
+    <div>🎵 Isa Lang · Arthur Nery<br><small>no music? tap ▶ on the video</small></div>
+    <iframe id="player" title="Isa Lang by Arthur Nery" src="https://www.youtube.com/embed/ZqE0cyZ3ZAs?enablejsapi=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a href="https://youtu.be/ZqE0cyZ3ZAs" target="_blank" rel="noopener">open the song in YouTube</a>
   </section>
 
   <section class="letter-layout" id="letterLayout">
@@ -195,8 +226,13 @@ body:after{
       <div class="track-label">Playing Isa Lang by Arthur Nery</div>
     </aside>
   </section>
-  <div id="player"></div>
+  <section class="finale" id="finale">
+    <canvas id="heartCanvas" role="img" aria-label="Sparkles forming a heart, then Kitcha"></canvas>
+    <p>happy new year, Kitcha</p>
+    <button class="replay" id="replay" type="button">more fireworks ✨</button>
+  </section>
 </main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div class="progress" id="progress"></div>
 <button class="music" id="music" type="button" aria-label="Play or pause the song">♪</button>
 <script>
@@ -228,9 +264,6 @@ const openButton = document.getElementById('openButton');
 
 function onYouTubeIframeAPIReady() {
   player = new YT.Player('player', {
-    width: '1', height: '1',
-    videoId: 'ZqE0cyZ3ZAs',
-    playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, enablejsapi: 1 },
     events: {
       onReady: function() {
         playerReady = true;
@@ -281,7 +314,7 @@ openButton.addEventListener('click', function() {
   } else {
     playWhenReady = true;
   }
-  setTimeout(() => letterLayout.scrollIntoView({behavior:'smooth',block:'start'}), 450);
+  setTimeout(() => document.getElementById('song').scrollIntoView({behavior:'smooth',block:'start'}), 450);
 });
 
 // Extra effects
@@ -336,6 +369,141 @@ openButton.addEventListener('click', function() {
   s.style.left=Math.random()*70+'vw';s.style.top=Math.random()*45+'vh';
   document.body.appendChild(s);setTimeout(()=>s.remove(),1500);
  },3200);
+})();
+
+// Fireworks, countdown and the sparkle finale
+(function(){
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const c=document.getElementById('fx'),x=c.getContext('2d');
+ let bits=[],running=false;
+ function size(){c.width=innerWidth;c.height=innerHeight}
+ size();addEventListener('resize',size);
+ function boom(px,py,heart){
+  const col=['#8fd0ff','#ffffff','#b9a8ff','#5fe6ff'][Math.random()*4|0];
+  for(let i=0;i<70;i++){
+   const t=i/70*6.283;let vx,vy;
+   if(heart){vx=16*Math.sin(t)**3/4;vy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/4}
+   else{const v=1+Math.random()*4.5;vx=Math.cos(t)*v;vy=Math.sin(t)*v}
+   bits.push({x:px,y:py,vx,vy,l:1,col});
+  }
+  if(!running){running=true;requestAnimationFrame(draw)}
+ }
+ function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  bits=bits.filter(b=>(b.l-=.013)>0);
+  for(const b of bits){
+   b.x+=b.vx;b.y+=b.vy;b.vx*=.975;b.vy=b.vy*.975+.025;
+   x.globalAlpha=b.l;x.strokeStyle=b.col;x.lineWidth=2.5;x.lineCap='round';
+   x.beginPath();x.moveTo(b.x,b.y);x.lineTo(b.x-b.vx*3,b.y-b.vy*3);x.stroke();
+  }
+  if(bits.length)requestAnimationFrame(draw);else running=false;
+ }
+ function show(n){
+  if(calm)return;
+  for(let i=0;i<n;i++)setTimeout(()=>boom(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4),i%3===0),i*380);
+ }
+
+ const cd=document.getElementById('countdown'),ny=new Date(2027,0,1);
+ let waiting=Date.now()<ny;
+ function tick(){
+  const d=ny-Date.now();
+  if(d>0){const p=n=>String(n).padStart(2,'0');cd.textContent='2027 in '+p(d/36e5|0)+':'+p(d/6e4%60|0)+':'+p(d/1e3%60|0)}
+  else{cd.textContent='happy new year 2027 🎆';if(waiting){waiting=false;show(14)}}
+ }
+ tick();setInterval(tick,1000);
+
+ const finale=document.getElementById('finale'),h=document.getElementById('heartCanvas'),g=h.getContext('2d');
+ let dots=[],W,H,start=0;
+ function points(word){
+  const o=document.createElement('canvas');o.width=W;o.height=H;const q=o.getContext('2d');
+  q.textAlign='center';q.textBaseline='middle';
+  if(word){q.font='bold '+Math.min(W*.27,170)+'px Georgia';q.fillText(word,W/2,H/2)}
+  else{const k=Math.min(W,H)/38;q.beginPath();
+   for(let t=0;t<6.29;t+=.05)q.lineTo(W/2+k*16*Math.sin(t)**3,H/2-k*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)));
+   q.fill()}
+  const d=q.getImageData(0,0,W,H).data,out=[];
+  for(let y=0;y<H;y+=6)for(let i=0;i<W;i+=6)if(d[(y*W+i)*4+3]>128)out.push([i,y]);
+  return out.sort(()=>Math.random()-.5);
+ }
+ function run(){
+  W=h.width=h.clientWidth;H=h.height=h.clientHeight;start=performance.now();
+  const heart=points(),name=points('Kitcha'),n=Math.max(heart.length,name.length);
+  dots=Array.from({length:n},(_,i)=>({x:Math.random()*W,y:Math.random()*H,a:heart[i%heart.length],b:name[i%name.length]}));
+  if(!calm)requestAnimationFrame(frame);
+  else{g.fillStyle='#bfe4ff';dots.forEach(p=>g.fillRect(p.b[0],p.b[1],3,3))}
+ }
+ let id=0;
+ function frame(now){
+  const word=((now-start)/5000|0)%2;
+  g.clearRect(0,0,W,H);
+  dots.forEach((p,i)=>{
+   const t=word?p.b:p.a;p.x+=(t[0]-p.x)*.11;p.y+=(t[1]-p.y)*.11;
+   g.fillStyle=i%5?'#7cc4ff':'#fff';
+   g.globalAlpha=.65+.35*Math.sin(now/250+i);
+   g.beginPath();g.arc(p.x,p.y,1.7,0,6.283);g.fill();
+  });
+  cancelAnimationFrame(id);id=requestAnimationFrame(frame);
+ }
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();run();show(6)}},{threshold:.35}).observe(h);
+ h.addEventListener('click',()=>{start-=5000});
+ document.getElementById('replay').addEventListener('click',()=>show(8));
+ let opened=false;
+ openButton.addEventListener('click',()=>{
+  if(opened)return;opened=true;
+  finale.classList.add('show');
+  if(calm)return;
+  const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),1400);
+  show(5);
+ });
+})();
+</script>
+<style>
+#max{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.envelope-wrap{position:relative;isolation:isolate}
+.envelope-wrap:before{content:"";position:absolute;z-index:-1;left:50%;top:40%;width:min(620px,130vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(#9dd4ff33 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(#000,transparent 68%);mask:radial-gradient(#000,transparent 68%);animation:spin 40s linear infinite}
+.envelope-wrap.opened:before{animation-duration:8s}
+.hero h1{background:linear-gradient(100deg,#8fd0ff,#fff,#b9a8ff,#5fe6ff,#8fd0ff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:-300% 0}}
+.signature.sign .name{animation:inkGlow 2.4s ease-in-out 3.5s infinite}
+@keyframes inkGlow{50%{text-shadow:0 0 22px #4aa3ff}}
+.letter-layout.show .letter{box-shadow:0 0 0 1px #fff,0 0 40px #6cbaffaa,0 0 110px #6b4fff66}
+</style>
+<canvas id="max" aria-hidden="true"></canvas>
+<script>
+(function(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('max'),x=c.getContext('2d'),R=Math.random;
+ let W,H,trail=[],meteors=[],boost=0;
+ function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}
+ size();addEventListener('resize',size);
+ const petals=Array.from({length:26},()=>({x:R(),y:R(),s:4+R()*7,v:.4+R()*.9,p:R()*6.3}));
+ function add(e){for(let i=0;i<3;i++)trail.push({x:e.clientX,y:e.clientY,vx:R()*2-1,vy:R()*2-1,l:1});if(trail.length>150)trail.splice(0,trail.length-150)}
+ addEventListener('pointermove',add,{passive:true});
+ addEventListener('touchmove',e=>add(e.touches[0]),{passive:true});
+ openButton.addEventListener('click',()=>{boost=260});
+ function heart(px,py,s){x.beginPath();x.moveTo(px,py+s*.9);x.bezierCurveTo(px-s*1.6,py-s*.2,px-s*.7,py-s*1.3,px,py-s*.4);x.bezierCurveTo(px+s*.7,py-s*1.3,px+s*1.6,py-s*.2,px,py+s*.9);x.fill()}
+ function frame(t){
+  x.clearRect(0,0,W,H);
+  petals.forEach(p=>{
+   p.y+=p.v/H*(boost?3:1);if(p.y>1.05){p.y=-.05;p.x=R()}
+   const px=p.x*W+Math.sin(t/900+p.p)*26,py=p.y*H,f=Math.abs(Math.cos(t/700+p.p));
+   x.save();x.translate(px,py);x.rotate(Math.sin(t/1100+p.p));x.scale(.35+.65*f,1);
+   x.globalAlpha=.55;x.fillStyle=p.s>8?'#b9a8ff':'#8fd0ff';heart(0,0,p.s);x.restore();
+  });
+  if(R()<(boost?.3:.012))meteors.push({x:R()*W*1.2,y:-20,l:1});
+  if(boost)boost--;
+  meteors=meteors.filter(m=>(m.l-=.012)>0);
+  meteors.forEach(m=>{
+   m.x-=6;m.y+=7;
+   const g=x.createLinearGradient(m.x,m.y,m.x+60,m.y-70);g.addColorStop(0,'#fff');g.addColorStop(1,'transparent');
+   x.globalAlpha=m.l;x.strokeStyle=g;x.lineWidth=2;x.beginPath();x.moveTo(m.x,m.y);x.lineTo(m.x+60,m.y-70);x.stroke();
+  });
+  trail=trail.filter(p=>(p.l-=.025)>0);
+  trail.forEach(p=>{p.x+=p.vx;p.y+=p.vy;x.globalAlpha=p.l;x.fillStyle='#cfeaff';heart(p.x,p.y,4*p.l)});
+  const v=document.getElementById("player").getBoundingClientRect();x.clearRect(v.left,v.top,v.width,v.height);
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
 })();
 </script>
 </body>
