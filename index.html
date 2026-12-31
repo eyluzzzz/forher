@@ -6,50 +6,71 @@
 <meta name="theme-color" content="#eee0cf">
 <title>A letter for Kitcha ♡</title>
 <style>
-:root{--ink:#594437;--muted:#967b66;--paper:#fffaf2;--rose:#a85e52;--tan:#c69b78}
+:root{--ink:#26364d;--muted:#6e849f;--paper:#fffdf8;--rose:#398bd0;--tan:#75b9ed;--blue:#4aa8ff;--deep:#12345a}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:36px 16px 60px;background:radial-gradient(ellipse at 15% 10%,#fbf2e6,transparent 35%),linear-gradient(135deg,#e8d7c4,#f4e9dc);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+body{margin:0;min-height:100vh;padding:clamp(22px,5vw,36px) 16px 60px;background:radial-gradient(ellipse at 15% 10%,#e5f4ff,transparent 38%),radial-gradient(ellipse at 85% 75%,#d6eaff,transparent 38%),linear-gradient(135deg,#dcecff,#f4f8ff);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
 main{width:min(760px,100%);margin:auto;text-align:center}
 .kicker{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin:5px 0 17px}
 h1{font-size:clamp(30px,6vw,47px);font-weight:normal;margin:0}
 .sub{font-style:italic;color:var(--muted);margin:12px 0 28px}
-.music-card{margin:0 auto 26px;width:min(520px,100%);background:#fff8efcc;border:1px solid #d9c3aa;border-radius:12px;padding:17px 18px;box-shadow:0 10px 28px #75553a12}
-.music-title{font-size:15px;margin:0 0 5px}
-.music-help{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 13px}
-.player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#211b19}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.music-card{margin:0 auto 28px;width:min(520px,100%);background:#f7fbffdd;border:1px solid #b9d8f3;border-radius:16px;padding:22px 18px;box-shadow:0 10px 28px #75553a12}
+.music-title{font-size:16px;margin:0 0 6px}
+.music-help{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:0 0 17px}
+.record-stage{display:grid;place-items:center;padding:4px 0 19px}
+.record{width:clamp(190px,48vw,260px);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#171717 0 2px,#292929 3px 4px,#111 5px 6px);box-shadow:0 12px 24px #3d2a1e35;animation:spin 4s linear infinite;animation-play-state:paused}
+.record::before{content:"";position:absolute;inset:8%;border-radius:50%;border:1px solid #ffffff16;background:repeating-radial-gradient(circle at center,transparent 0 8px,#ffffff0b 9px 10px)}
+.record-label{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bde6ff,#398bd0 72%,#164c83);display:grid;place-items:center;color:#fff4e6;text-align:center;font:10px/1.35 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:3px solid #b9e2ff;box-shadow:0 0 18px #58baff66}
+.record-hole{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:#2a211d;transform:translate(-50%,-50%);box-shadow:0 0 0 2px #f0d5b8}
+@keyframes spin{to{transform:rotate(360deg)}}
+.music-card.is-playing .record{animation-play-state:running}
+.player{width:min(260px,100%);margin:0 auto;aspect-ratio:1;overflow:hidden;border-radius:12px;background:#211b19}
+.player iframe{display:block;width:100%;height:100%;border:0}
 .envelope-wrap{width:min(410px,88vw);height:235px;margin:14px auto 13px;position:relative;cursor:pointer;perspective:1000px}
-.envelope{position:absolute;inset:24px 0 0;background:linear-gradient(145deg,#d6b18e,#b98564);border-radius:5px;box-shadow:0 18px 40px #6f4c3528;overflow:visible}
-.envelope:before{content:"";position:absolute;inset:0;z-index:3;border-radius:5px;background:linear-gradient(145deg,#dfbd9c,#c18e6c);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
-.flap{position:absolute;inset:0 0 auto;height:62%;z-index:4;background:#d9b18d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease}
-.seal{position:absolute;z-index:5;top:49%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#9e594f;color:#fff0df;font-size:24px;box-shadow:0 4px 9px #54352c55;transition:opacity .35s}
+.envelope{position:absolute;inset:24px 0 0;background:linear-gradient(145deg,#9bcdf4,#397db8);border-radius:5px;box-shadow:0 18px 40px #6f4c3528;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;z-index:3;border-radius:5px;background:linear-gradient(145deg,#b5dcfa,#609bd0);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0 0 auto;height:62%;z-index:4;background:#a8d3f5;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease}
+.seal{position:absolute;z-index:5;top:49%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#1767a8;color:#eaf7ff;box-shadow:0 0 18px #49b8ff99;font-size:24px;box-shadow:0 4px 9px #54352c55;transition:opacity .35s}
 .peek{position:absolute;z-index:2;left:7%;right:7%;top:12px;height:195px;background:var(--paper);border-radius:3px;transition:transform .9s ease}
 .open .flap{transform:rotateX(180deg);z-index:1}
 .open .seal{opacity:0}
 .open .peek{transform:translateY(-112px)}
 .hint{font:11px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);margin:5px 0 26px}
-.letter{display:none;text-align:left;background:var(--paper);border:1px solid #e8dac8;padding:clamp(24px,6vw,55px);box-shadow:0 18px 50px #7050391c;border-radius:3px;animation:appear .8s ease}
+.letter{display:none;text-align:left;background:var(--paper);border:1px solid #c8e2f7;padding:clamp(24px,6vw,55px);box-shadow:0 18px 50px #7050391c;border-radius:3px;animation:appear .8s ease}
 .open~.letter{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 .letter-top{text-align:center;color:var(--rose);font-style:italic;font-size:18px;margin:0 0 28px}
 .letter p{font-size:16px;line-height:1.95;margin:0 0 20px;white-space:pre-wrap}
 .letter p:last-child{margin-bottom:0}
 .endmark{text-align:center;color:var(--rose);font-size:20px;margin-top:32px}
-footer{font:10px Arial,sans-serif;letter-spacing:.16em;color:#9a816c;margin-top:28px}
-@media(max-width:520px){body{padding-top:28px}.letter{padding:25px 21px}.letter p{font-size:15.5px;line-height:1.85}}
+footer{font:10px Arial,sans-serif;letter-spacing:.16em;color:#7893ad;margin-top:28px}
+
+#heartRain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20;display:none}
+#heartRain.active{display:block}
+.falling-heart{position:absolute;top:-45px;color:#68c5ff;text-shadow:0 0 7px #38aaff,0 0 17px #168dff,0 0 28px #0878ff;animation:heartFall var(--duration,5s) linear forwards;opacity:0;will-change:transform,opacity}
+@keyframes heartFall{0%{transform:translate3d(0,-10px,0) rotate(-12deg) scale(.65);opacity:0}10%{opacity:.95}85%{opacity:.85}100%{transform:translate3d(var(--drift,25px),105vh,0) rotate(35deg) scale(1.15);opacity:0}}
+@media(prefers-reduced-motion:reduce){.falling-heart{animation:none!important;display:none}}
+@media(max-width:520px){body{padding:24px 12px 42px}.kicker{font-size:10px}.sub{margin:10px 0 22px}.music-card{padding:18px 13px;margin-bottom:24px}.record{width:min(64vw,230px)}.player{width:min(72vw,230px)}.letter{padding:24px 19px}.letter p{font-size:15.5px;line-height:1.8}.envelope-wrap{width:min(360px,88vw);height:215px}.peek{height:180px}.open .peek{transform:translateY(-100px)}}
+@media(prefers-reduced-motion:reduce){.record{animation:none!important}.letter{animation:none}}
 </style>
 </head>
 <body>
+<div id="heartRain" aria-hidden="true"></div>
 <main>
 <div class="kicker">A little something for you</div>
 <h1>For Kitcha ♡</h1>
 <p class="sub">A letter I wanted you to read.</p>
-<section class="music-card">
-  <p class="music-title">A song to listen to while you read ♡</p>
-  <p class="music-help">Tap play whenever you're ready. You can pause it anytime.</p>
-  <div class="player">
-    <iframe src="https://www.youtube-nocookie.com/embed/ZqE0cyZ3ZAs?playsinline=1&rel=0" title="Chosen song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<section class="music-card" id="musicCard">
+  <p class="music-title">A song for you ♡</p>
+  <p class="music-help">Play the song and watch the record spin while it plays.</p>
+  <div class="record-stage" aria-label="Animated vinyl record">
+    <div class="record" id="record" aria-hidden="true">
+      <div class="record-label">a little<br>song for<br>you ♡</div><div class="record-hole"></div>
+    </div>
   </div>
+  <div class="player">
+    <div id="ytplayer" title="Song player"></div>
+  </div>
+  <p class="music-help" style="margin:12px 0 0">The record spins with the music. Use the player controls to pause or resume.</p>
 </section>
 <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
   <div class="envelope"><div class="peek"></div><div class="flap"></div><div class="seal">♡</div></div>
@@ -87,9 +108,50 @@ footer{font:10px Arial,sans-serif;letter-spacing:.16em;color:#9a816c;margin-top:
 <script>
 const envelope=document.getElementById('envelope');
 const hint=document.getElementById('hint');
-function openLetter(){envelope.classList.add('open');hint.textContent='A LETTER, JUST FOR YOU ♡';}
+const musicCard=document.getElementById('musicCard');
+let heartTimer=null;
+function dropHeart(){
+  const rain=document.getElementById('heartRain');
+  const heart=document.createElement('span');
+  heart.className='falling-heart';
+  heart.textContent=['♡','♥','ღ'][Math.floor(Math.random()*3)];
+  heart.style.left=(Math.random()*100)+'vw';
+  heart.style.fontSize=(15+Math.random()*22)+'px';
+  heart.style.setProperty('--duration',(4.2+Math.random()*3.2)+'s');
+  heart.style.setProperty('--drift',(-35+Math.random()*70)+'px');
+  rain.appendChild(heart);
+  heart.addEventListener('animationend',()=>heart.remove(),{once:true});
+}
+function openLetter(){
+  if(envelope.classList.contains('open')) return;
+  envelope.classList.add('open');
+  hint.textContent='A LETTER, JUST FOR YOU ♡';
+  const rain=document.getElementById('heartRain');
+  rain.classList.add('active');
+  for(let i=0;i<18;i++) setTimeout(dropHeart,i*110);
+  heartTimer=setInterval(dropHeart,420);
+  setTimeout(()=>{clearInterval(heartTimer);heartTimer=null;},12000);
+  setTimeout(()=>document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'}),650);
+}
 envelope.addEventListener('click',openLetter);
 envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+
+// YouTube's official player API keeps the vinyl animation in sync with playback.
+let ytPlayer;
+function onYouTubeIframeAPIReady(){
+  ytPlayer=new YT.Player('ytplayer',{
+    width:'260',height:'260',videoId:'ZqE0cyZ3ZAs',
+    playerVars:{playsinline:1,rel:0},
+    events:{onStateChange:event=>{
+      musicCard.classList.toggle('is-playing',event.data===YT.PlayerState.PLAYING);
+    }}
+  });
+}
+(function loadYouTubeAPI(){
+  const tag=document.createElement('script');
+  tag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
 </script>
 </body>
 </html>
