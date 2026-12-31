@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee0cf">
+<title>A letter for Kitcha ♡</title>
+<style>
+:root{--ink:#594437;--muted:#967b66;--paper:#fffaf2;--rose:#a85e52;--tan:#c69b78}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:36px 16px 60px;background:radial-gradient(ellipse at 15% 10%,#fbf2e6,transparent 35%),linear-gradient(135deg,#e8d7c4,#f4e9dc);color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+main{width:min(760px,100%);margin:auto;text-align:center}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);margin:5px 0 17px}
+h1{font-size:clamp(30px,6vw,47px);font-weight:normal;margin:0}
+.sub{font-style:italic;color:var(--muted);margin:12px 0 28px}
+.music-card{margin:0 auto 26px;width:min(520px,100%);background:#fff8efcc;border:1px solid #d9c3aa;border-radius:12px;padding:17px 18px;box-shadow:0 10px 28px #75553a12}
+.music-title{font-size:15px;margin:0 0 5px}
+.music-help{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:0 0 13px}
+.player{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#211b19}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.envelope-wrap{width:min(410px,88vw);height:235px;margin:14px auto 13px;position:relative;cursor:pointer;perspective:1000px}
+.envelope{position:absolute;inset:24px 0 0;background:linear-gradient(145deg,#d6b18e,#b98564);border-radius:5px;box-shadow:0 18px 40px #6f4c3528;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;z-index:3;border-radius:5px;background:linear-gradient(145deg,#dfbd9c,#c18e6c);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.flap{position:absolute;inset:0 0 auto;height:62%;z-index:4;background:#d9b18d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s ease}
+.seal{position:absolute;z-index:5;top:49%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#9e594f;color:#fff0df;font-size:24px;box-shadow:0 4px 9px #54352c55;transition:opacity .35s}
+.peek{position:absolute;z-index:2;left:7%;right:7%;top:12px;height:195px;background:var(--paper);border-radius:3px;transition:transform .9s ease}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.open .peek{transform:translateY(-112px)}
+.hint{font:11px Arial,sans-serif;letter-spacing:.16em;color:var(--muted);margin:5px 0 26px}
+.letter{display:none;text-align:left;background:var(--paper);border:1px solid #e8dac8;padding:clamp(24px,6vw,55px);box-shadow:0 18px 50px #7050391c;border-radius:3px;animation:appear .8s ease}
+.open~.letter{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+.letter-top{text-align:center;color:var(--rose);font-style:italic;font-size:18px;margin:0 0 28px}
+.letter p{font-size:16px;line-height:1.95;margin:0 0 20px;white-space:pre-wrap}
+.letter p:last-child{margin-bottom:0}
+.endmark{text-align:center;color:var(--rose);font-size:20px;margin-top:32px}
+footer{font:10px Arial,sans-serif;letter-spacing:.16em;color:#9a816c;margin-top:28px}
+@media(max-width:520px){body{padding-top:28px}.letter{padding:25px 21px}.letter p{font-size:15.5px;line-height:1.85}}
+</style>
+</head>
+<body>
+<main>
+<div class="kicker">A little something for you</div>
+<h1>For Kitcha ♡</h1>
+<p class="sub">A letter I wanted you to read.</p>
+<section class="music-card">
+  <p class="music-title">A song to listen to while you read ♡</p>
+  <p class="music-help">Tap play whenever you're ready. You can pause it anytime.</p>
+  <div class="player">
+    <iframe src="https://www.youtube-nocookie.com/embed/ZqE0cyZ3ZAs?playsinline=1&rel=0" title="Chosen song" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+</section>
+<div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+  <div class="envelope"><div class="peek"></div><div class="flap"></div><div class="seal">♡</div></div>
+</div>
+<div class="hint" id="hint">TAP THE ENVELOPE TO OPEN</div>
+<article class="letter" id="letter">
+  <div class="letter-top">Dear Kitcha,</div>
+  <p>happy new year kitchaaaaa!!</p>
+
+<p>honestly, hindi ko sure if i should send this or just keep it to myself na lang, pero i don&#x27;t want to start 2027 without finally telling you how i feel HAHAHAHAHA 😭 i&#x27;m the type of person na usually tahimik lang about these things, and i&#x27;d rather admire someone from afar kasi natatakot din ako na baka maging awkward or things might change between us HUHUHUHU ESPECIALLY MAY UPCOMING BOTB TAYOO. pero with you, parang ang hirap na talagang itago HAHAHAHAHAHA.</p>
+
+<p>ever since the BOTB at KN, i&#x27;ve really admired you. not just because of how golden your voice is whenever you sing, like seriously, nami gid pamatian every single time HAHAHAHA, but also because of how passionate you are about music. the way you play the guitar, ukulele, and especially the piano, yun talaga yung isa sa mga nagpafall sa akin 🥹. honestly, it&#x27;s been one of my favorite things this year, seeing you do what you genuinely love. and as someone who&#x27;s also into music, iba talaga yung feeling whenever i see you playing or hear you sing. there&#x27;s just something about it that makes me admire you even more hihihihi:&gt;</p>
+
+<p>i was actually thinking of telling you this on your birthday sa january 15, pero baka masira ko pa yung araw mo, JOKEEE HAHAHAHAHA 😭😭 but seriously, i&#x27;ve been thinking about this for quite some time na, and there are also things that made me hesitate.</p>
+
+<p>to be honest, nung nalaman ko na marami rin palang guys na may gusto sa&#x27;yo, i won&#x27;t lie, medyo nawalan din ako ng hope HAHAHAHA... sometimes, i can&#x27;t help but wonder if i even stand a chance, especially knowing na hindi lang pala ako yung nakakakita kung gaano ka ka-special. and seeing your story on your dump about your past also made me think twice. i don&#x27;t know if you&#x27;re completely ready to welcome someone new into your life, and i don&#x27;t want to assume anything or rush you into something you&#x27;re not ready for.</p>
+
+<p>but then again, i realized na my feelings matter too, right? HAHAHAHA i know i can&#x27;t expect anything just because i like you, and i&#x27;m not saying you owe me the same feelings in return. pero i also don&#x27;t want to keep hiding what i feel just because i&#x27;m afraid of the possibility na baka hindi ako yung piliin mo. i think my feelings deserve to be expressed too, even if i don&#x27;t know what the outcome will be.</p>
+
+<p>i just want you to know that i genuinely like you, and i&#x27;d really love to get to know you better this 2027, beyond just school and music. i want to know more about you, the little things you enjoy, the things that make you happy, and even the things you don&#x27;t usually tell other people.</p>
+
+<p>and if you&#x27;ll ever give me the chance, i can at least promise to do my best to treat you the way you deserve and the way you want to be treated. i can&#x27;t guarantee that i&#x27;ll always get everything right, because i&#x27;m also far from perfect, and i know there will be times when i might make mistakes. but i can guarantee that i&#x27;ll try to understand you, listen to you, respect your feelings, and make you feel appreciated. i don&#x27;t want to just say sweet things for the sake of impressing you. i&#x27;d rather show you through my actions that my intentions are genuine. i want to admire you not just from afar, but also get the chance to be someone you can comfortably be yourself around.</p>
+
+<p>also, i really hope tuloy ka pa rin as vocalist sa Pulsentra for BOTB sa february, kasi iba talaga kapag ikaw yung kumakanta HAHAHAHAHAHA SHET 😭</p>
+
+<p>anyways, no pressure gid, okay? take your time, and it&#x27;s completely fine if you&#x27;re not ready or if you don&#x27;t feel the same way. i respect whatever you feel and whatever you&#x27;re comfortable with. i don&#x27;t want this confession to make you feel like you have to give me an answer immediately, nor do i want things to become awkward between us. i just hope we can still be the same, regardless of what your response might be:&gt;&gt;</p>
+
+<p>i guess that&#x27;s all. i&#x27;ve been keeping this to myself for quite a while, and it feels nice to finally let it out. whatever happens, i&#x27;m still glad that i got to know someone like you hehe</p>
+
+<p>enjoy the rest of your night, kitchaaa! happy new year ulit!! here&#x27;s to more music, more memories, and hopefully getting to know each other better this 2027 :&gt;&gt;</p>
+  <div class="endmark">♡</div>
+</article>
+<footer>MADE WITH A LITTLE COURAGE ♡</footer>
+</main>
+<script>
+const envelope=document.getElementById('envelope');
+const hint=document.getElementById('hint');
+function openLetter(){envelope.classList.add('open');hint.textContent='A LETTER, JUST FOR YOU ♡';}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+</script>
+</body>
+</html>
